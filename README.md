@@ -12,6 +12,25 @@ We used DeepSeek’s latest checkpoint at the time of the build. We gave it the 
 
 </div>
 
+## Watch the synchronized build
+
+[![The same 12,060 pieces seen in the DeepSeek original and Astra Atelier](media/comparison.jpg)](https://github.com/thatsavant/sagrada-bricks/releases/download/v1.1.0/Sagrada-Comparison-X.mp4)
+
+[Download the 30-second film](https://github.com/thatsavant/sagrada-bricks/releases/download/v1.1.0/Sagrada-Comparison-X.mp4) · [Full-resolution split view](media/comparison.jpg)
+
+| Time | What to watch |
+| --- | --- |
+| 0:00–0:03 | Atelier opens on the completed basilica. Look at the light along the spires. |
+| 0:03–0:06 | We return to DeepSeek’s original. The base and apse establish the first construction stage. |
+| 0:06–0:16 | Both editions assemble on a shared clock. The counters show how many pieces have entered the scene and which generated step they belong to. |
+| 0:16–0:21 | A moving wipe crosses the stained glass. Follow a single column as the lighting changes around it. |
+| 0:21–0:24 | The camera climbs past the upper towers in Atelier’s night setting. |
+| 0:24–0:27 | Compare the night views side by side, especially the edges of the towers and the light on the ground. |
+| 0:27–0:30 | The Atelier orbit returns to the opening angle. |
+
+The two views come from separate running copies of the original and Atelier HTML files. Before recording, [the capture script](film/compare.cjs) compares their complete piece and step arrays. It advances both simulations at 1/30 second per frame, checks each assembly cursor and applies one camera path. The split uses equal center crops. The wipe composites corresponding pixels from both full frames.
+
+
 ## Same camera, same build
 
 | DeepSeek · Original | Astra 6.3 Ultra · Atelier |
@@ -170,7 +189,23 @@ console.table(model.chapters.map(c => ({
 console.log(world.geoCache.size, world.buckets.size)
 ```
 
-## Recreate the film
+## Recreate the films
+
+### Synchronized comparison
+
+For the 4:3 comparison cut, use the same Chrome and Playwright setup as the browser tests, plus FFmpeg on PATH with libx264 and AAC. Run these commands from the repository root.
+
+```sh
+node film/compare.cjs
+node film/compare-score.cjs
+ffmpeg -i film/picture.mp4 -f s16le -ar 48000 -ac 2 -i film/compare.pcm -c:v copy -c:a aac -b:a 224k -movflags +faststart Sagrada-Comparison-X.mp4
+```
+
+The result is 900 frames at 1440 × 1080, 30 fps. [The original score](film/compare-score.cjs) uses ten bars at 80 BPM, with synthesized bells, sustained chords and short clicks during assembly. The 720p performance measurements above come from a separate test. The film uses a fixed clock and offline encoding.
+
+### Atelier solo film
+
+
 
 [render.cjs](film/render.cjs) drives the Atelier canvas in offline Chrome for 765 frames at 30 fps. The camera moves from the apse to a full reveal, then cuts to the night façade and upper towers. Collapse starts at 16.7 seconds and rebuild at 21 seconds. [score.cjs](film/score.cjs) synthesizes a separate stereo score and percussive brick sounds. Random impacts and audio variation make each take slightly different.
 
