@@ -2,3 +2,8 @@ Source
 media
 README.md
 .git
+film
+*.cjs
+.gitattributes
+.env*
+node_modules
