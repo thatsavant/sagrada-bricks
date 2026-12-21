@@ -2,30 +2,83 @@
 
 # Sagrada Família
 
-**What happens when you give DeepSeek the actual building instructions?**
+**DeepSeek vs. Astra 6.3 Ultra · A rendering comparison**
 
-[Run the original test](https://sagrada-bricks.vercel.app/) · [Open Atelier](https://sagrada-bricks.vercel.app/atelier.html) · [Watch the film](https://github.com/thatsavant/sagrada-bricks/releases/download/v1.1.0/Sagrada-Atelier-X.mp4)
+We used DeepSeek’s latest checkpoint at the time of the build. We gave it the actual instructions for LEGO Architecture Sagrada Família. It built an interactive 3D model in one offline HTML file. Then we asked Astra 6.3 in Ultra mode to give **that same model** a new visual treatment. We call that edition **Atelier**.
 
-[![Atelier lighting on DeepSeek’s completed model](media/atelier270.jpg)](https://sagrada-bricks.vercel.app/atelier.html)
+[Explore the DeepSeek original](https://sagrada-bricks.vercel.app/) · [Explore Atelier](https://sagrada-bricks.vercel.app/atelier.html) · [Watch the Atelier film](https://github.com/thatsavant/sagrada-bricks/releases/download/v1.1.0/Sagrada-Atelier-X.mp4)
 
-**12,060 virtual pieces &nbsp; · &nbsp; 255 generated steps &nbsp; · &nbsp; 8 chapters &nbsp; · &nbsp; 1 offline HTML file per edition**
+**One DeepSeek model &nbsp; · &nbsp; 12,060 virtual pieces &nbsp; · &nbsp; 255 steps &nbsp; · &nbsp; Two presentations**
 
 </div>
 
-## The experiment
+## Same camera, same build
 
-Spencer supplied DeepSeek with building instructions for LEGO Architecture Sagrada Família 21065 and asked for an interactive browser build. Open the [original output](index.html) to see what came back. You can move through construction, separate the modules, look down the nave, knock out a section and rebuild the entire basilica. The original file is **743,662 bytes** including its 3D engine.
-
-The reference available for review was a 356-page PDF of **Book 1**. It opens with the apse and reaches printed step 184. The browser model extends through the Glory façade. Its JavaScript generates its own chapters, placements and step boundaries. The file contains no trace that maps each virtual brick back to a printed step. The precise checkpoint, original prompt transcript and coverage of other booklets are undocumented. The PDF is excluded from this repository.
-
-**The number 12,060 is an input to the generator.** The interesting result is how much interactive structure DeepSeek built around that constraint. A matching total alone cannot establish an exact inventory, physically valid connections or a page-by-page reconstruction.
-
-| DeepSeek original | Astra Atelier |
+| DeepSeek · Original | Astra 6.3 Ultra · Atelier |
 |:---:|:---:|
-| [![Original in golden light](media/270.jpg)](https://sagrada-bricks.vercel.app/) | [![Atelier in studio lighting](media/atelier720.jpg)](https://sagrada-bricks.vercel.app/atelier.html) |
-| [Original HTML](index.html) · [Original film](https://github.com/thatsavant/sagrada-bricks/releases/download/v1.0.0/Sagrada-Familia-X.mp4) | [Standalone edition](atelier.html) · [Presentation source](build.cjs) |
+| [![Original golden-hour lighting and long shadows](media/index-golden.jpg)](media/index-golden.jpg) | [![Atelier studio lighting and brass display surface](media/atelier-golden.jpg)](media/atelier-golden.jpg) |
+| **Golden hour** | **Studio** |
+| [![DeepSeek night view with glowing stained glass](media/index-night.jpg)](media/index-night.jpg) | [![Atelier night view with brighter tower edges](media/atelier-night.jpg)](media/atelier-night.jpg) |
+| **Night** | **Night** |
+| [Original HTML](index.html) · [Original film](https://github.com/thatsavant/sagrada-bricks/releases/download/v1.0.0/Sagrada-Familia-X.mp4) | [Atelier HTML](atelier.html) · [Rendering changes](build.cjs) |
 
-Atelier is a separate Astra rendering pass over the original program. It changes lighting, framing, interface styling and postprocessing. Both editions produce identical serialized piece and step records in the browser test below. The hero image and new film show Atelier.
+We locked the camera, projection, resolution and assembly state for all four captures. Click any image to inspect the full 1280 × 720 frame. The top row compares each edition’s first lighting preset. The bottom row shows how each handles the same night scene. Look at the gaps between the spires, the edges of the white finials and the pool of light around the base.
+
+## Who built what?
+
+**DeepSeek built the basilica in both columns.** Its original program generates the pieces, assembles the chapters, handles interaction and simulates demolition. We preserved [the original file](index.html) byte-for-byte. Atelier starts with that file and applies [a separate presentation layer](build.cjs) to its existing Three.js renderer.
+
+| Layer | DeepSeek original | Astra 6.3 Ultra · Atelier |
+| --- | --- | --- |
+| Geometry and assembly | Procedural model and step generator | Same generator, identical piece and step records |
+| Interaction | Build, cutaway, exploded view, demolition and rebuild | Same mechanics with a cinema toggle |
+| Lighting | Golden hour, Midday, Dusk and Night | Studio replaces Golden hour, with revised lighting and materials |
+| Ground and depth | Tiled ground, cast shadows and contact shadow | Brass-inlaid display surface and depth-based shading in creases |
+| Camera and interface | Original Hero view and landmark labels | Revised Hero framing, restyled controls and labels off by default |
+
+This comparison asks how much the presentation can change while the architecture stays fixed. Only DeepSeek took the original construction task. “Ultra” describes the Astra setting we used for the visual pass. We did not record a version ID for the DeepSeek checkpoint.
+
+## Rendering benchmark
+
+We ran both offline files on the same **AMD Radeon RX 9060 XT** using headless Chrome 159.0.8154.112 and ANGLE over Direct3D 11. The timings measure browser rendering work on this machine. We did not record generation time, token usage or inference cost for either model.
+
+| Metric | DeepSeek original | Astra 6.3 Ultra · Atelier |
+| --- | ---: | ---: |
+| Model setting | Latest checkpoint at build time | Astra 6.3 · Ultra mode |
+| Standalone HTML | 743,662 bytes | 748,817 bytes |
+| Virtual pieces / steps | 12,060 / 255 | 12,060 / 255 |
+| Cached shapes / instance batches | 203 / 228 | 203 / 228 |
+| Piece and step records | Reference | Exact SHA-256 match |
+| Median frame time | 4.8 ms | 4.7 ms |
+| 95th percentile frame time | 5.8 ms | 5.6 ms |
+| Measured frames | 192 | 192 |
+
+**Atelier added 5,155 bytes (0.69%).** The median difference was only 0.1 ms. We consider the two results comparable on this setup. A larger hardware sample would be needed to claim a consistent speed advantage.
+
+<details>
+<summary><strong>Method, raw samples and reproduction</strong></summary>
+
+| Mean frame time by run | DeepSeek original | Astra 6.3 Ultra · Atelier |
+| --- | ---: | ---: |
+| Run 1 | 4.82 ms | 4.74 ms |
+| Run 2 | 4.94 ms | 4.81 ms |
+| Run 3 | 4.85 ms | 4.75 ms |
+| Run 4 | 4.89 ms | 4.86 ms |
+
+- We ran four fresh pages per edition in the order A–B–B–A, B–A–A–B. A is the original and B is Atelier. Each page rendered 16 warm-up frames followed by 48 timed frames at 1280 × 720 and device pixel ratio 1.
+- We used the completed model, the first lighting preset, no labels and a scripted camera arc. The night captures are visual comparisons only.
+- Each sample includes camera placement, rendering and a one-pixel WebGL readback to wait for the result. We pooled the samples per edition and used the middle pair for the median and nearest rank for p95. This excludes loading, assembly updates, browser compositing and display refresh. It does not predict gameplay FPS.
+- [Raw measurements](benchmark.json) · [Benchmark script](benchmark.cjs) · [Model identity and interaction tests](verify.cjs)
+
+After installing the dependencies in [Run, reproduce and audit](#run-reproduce-and-audit), run `node benchmark.cjs` from the repository root. It replaces the local benchmark JSON and all four comparison images. Save any custom results before rerunning.
+
+</details>
+
+## What the instructions establish
+
+We reviewed a 356-page PDF of **Book 1** for LEGO Architecture set 21065. It opens with the apse and reaches printed step 184. DeepSeek’s browser model extends through the Glory façade and generates its own 255 steps. The original prompt transcript and coverage of other booklets are undocumented. We excluded the PDF from this repository.
+
+**12,060 is a target in the code.** The generator creates 11,897 core pieces and selects 163 additional details. Our comparison verifies that both editions use the same records. Verifying every part, connection and printed step against the physical set would require a separate audit.
 
 ## Try it in 60 seconds
 
