@@ -2,21 +2,21 @@
 
 # Sagrada Família
 
+[![DeepSeek’s original build and Astra’s lighting pass assemble side by side over 30 seconds](media/comparison.webp)](media/Sagrada-Comparison.mp4)
+
+**[▶ Video with sound](media/Sagrada-Comparison.mp4)** · [Download full resolution](https://github.com/thatsavant/sagrada-bricks/releases/download/v1.1.0/Sagrada-Comparison-X.mp4) · [Still image](media/comparison.jpg)
+
 **DeepSeek vs. Astra 6.3 Ultra · A rendering comparison**
 
 We used DeepSeek’s latest checkpoint at the time of the build. We gave it the actual instructions for LEGO Architecture Sagrada Família. It built an interactive 3D model in one offline HTML file. Then we asked Astra 6.3 in Ultra mode to give **that same model** a new visual treatment. We call that edition **Atelier**.
 
-[Explore the DeepSeek original](https://sagrada-bricks.vercel.app/) · [Explore Atelier](https://sagrada-bricks.vercel.app/atelier.html) · [Watch the Atelier film](https://github.com/thatsavant/sagrada-bricks/releases/download/v1.1.0/Sagrada-Atelier-X.mp4)
+[Explore the DeepSeek original](https://sagrada-bricks.vercel.app/) · [Explore Atelier](https://sagrada-bricks.vercel.app/atelier.html)
 
 **One DeepSeek model &nbsp; · &nbsp; 12,060 virtual pieces &nbsp; · &nbsp; 255 steps &nbsp; · &nbsp; Two presentations**
 
 </div>
 
-## Watch the synchronized build
-
-[![The same 12,060 pieces seen in the DeepSeek original and Astra Atelier](media/comparison.jpg)](https://github.com/thatsavant/sagrada-bricks/releases/download/v1.1.0/Sagrada-Comparison-X.mp4)
-
-[Download the 30-second film](https://github.com/thatsavant/sagrada-bricks/releases/download/v1.1.0/Sagrada-Comparison-X.mp4) · [Full-resolution split view](media/comparison.jpg)
+## Inside the synchronized build
 
 | Time | What to watch |
 | --- | --- |
