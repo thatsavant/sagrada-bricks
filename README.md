@@ -2,9 +2,9 @@
 
 # Sagrada Família
 
-[![DeepSeek’s original build and Astra’s lighting pass assemble side by side over 30 seconds](media/comparison.webp)](media/Sagrada-Comparison.mp4)
+https://github.com/user-attachments/assets/32a244d2-7e86-49fd-bf85-fb3245f5dc63
 
-**[▶ Video with sound](media/Sagrada-Comparison.mp4)** · [Download full resolution](https://github.com/thatsavant/sagrada-bricks/releases/download/v1.1.0/Sagrada-Comparison-X.mp4) · [Still image](media/comparison.jpg)
+[Download full resolution](https://github.com/thatsavant/sagrada-bricks/releases/download/v1.1.0/Sagrada-Comparison-X.mp4) · [Still image](media/comparison.jpg)
 
 **DeepSeek vs. Astra 6.3 Ultra · A rendering comparison**
 
